@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40",
-      "source": {
-        "revision": "31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
-        "path": "README.md",
-        "sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
-        "authors": [
-          "Marco Ripà",
-          "Gabriele Di Pietro"
-        ],
-        "locator": "Appendix B, Conjecture 3.1, the assertion about infinitely many coprime bases for each non-squarefree radix. Printed pages 493–494, PDF pages 17–18.",
-        "prior_credit": "Marco Ripà and Gabriele Di Pietro posed the coprime-infinitude assertion in Conjecture 3.1. Marco Ripà proved it in Theorem 4.1 of his subsequent preprint by finding infinitely many prime bases in a reduced arithmetic progression for each non-squarefree radix.\nMarco Ripà 与 Gabriele Di Pietro 在猜想 3.1 中提出了互素底数的无穷性断言。Marco Ripà 在后续预印本的定理 4.1 中证明了这一断言。他对每个非平方自由进制构造了一个含无穷多个素数底数的既约等差数列。"
-      },
       "reading": {
         "en": {
           "statement": "For every non-squarefree integer radix $r>1$, there are infinitely many integer tetration bases $a>1$ with $\\gcd(r,a)=1$ whose radix-$r$ congruence speed is not eventually constant.",
@@ -36,7 +23,44 @@
           "title": "每个非平方自由进制中同余速度不最终恒定的互素迭幂底数有无穷多个",
           "value": "形式化精确刻画了进制含有重复素因子时，幂塔末位数字的稳定速率可能始终变化，即使底数与进制互素也是如此。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Radices zero, one and squarefree radices are excluded. Bases zero and one are excluded, so consecutive towers are distinct. The first positive height references tower height zero and the maximum exponent may be zero. A speed may be zero. For r equal to four the later proof uses the progression seven modulo sixteen, whose two-adic slope is three halves. Its speed takes the values one and two periodically at sufficiently large heights. This is the special exponent-two case, while the proof's other cases cover repeated odd primes and exponents of two of at least three.",
+        "correspondence": {
+          "conclusion": "For each such radix, infinitely many distinct coprime bases have no eventually fixed congruence speed, meaning no fixed natural value occurs at every height from some positive starting height onward.",
+          "correspondence": "For a greater than one the powers in successive towers are strictly increasing, so the positive difference of adjacent towers admits a finite greatest radix-power divisor exponent. Congruence at exponent n and failure at n plus one exactly characterize that maximum. Each consecutive difference divides the next by the recurrence D_j = T_j times (a raised to D_(j-1) minus one), with the base case D_0 = a minus one dividing D_1. Thus the stable-digit counts are nondecreasing and their difference is natural. The first two Lean tests specify the preceding count n, the last two specify the next count n plus v. Conversely the preceding count and the actual difference supply the Lean witnesses. The existential starting height and universal later heights are equivalent to the source's constant tail condition. Negating the existence of the fixed value and requiring the entire set to be infinite yields the source assertion in both directions.",
+          "definitions": "Definition 3.2 characterizes squarefree radices. Definition 2.1 gives exact adjacent congruence exponents and their nonnegative increment. Definition 2.2 and Appendix B give the constant tail convention. The later preprint, Section 2, equations (2.1) and (2.2), explicitly defines the greatest exponent of agreement and its difference from the preceding exponent. These match the manuscript. The Lean rank-four hyperoperation has height-zero value one and the successive exponentiation recurrence.",
+          "hypotheses": "The radix is an arbitrary integer greater than one with a repeated prime factor. Each counted base is an integer greater than one and has gcd one with the radix. The natural-number domain gives exactly those positive integers. Speed is evaluated solely at positive integer heights.",
+          "reviewer": "site-review-fsNGNw2651o5iZhfqy2O-RDrxhBwStNzVWPjqFWwYX4",
+          "scope": "The frozen proposition is the independently stated non-squarefree coprime-infinitude clause. The original explicitly identifies a second conjectural part concerning a multiplicative inequality in composite squarefree radices. Marco Ripà's later Theorem 4.1 establishes the registered clause for all non-squarefree radices by producing infinitely many prime bases not dividing r. Every such prime is greater than one and coprime to r, so its infinite set is contained in the set in the frozen target.",
+          "source_statement": "Marco Ripà and Gabriele Di Pietro, A compact notation for peculiar properties characterizing integer tetration, Notes on Number Theory and Discrete Mathematics 32(3), 2026, pp. 477–496, DOI 10.7546/nntdm.2026.32.3.477-496. Appendix B, Conjecture 3.1, printed pp. 493–494 (PDF pp. 17–18). Page 494 explicitly names the existence for every non-squarefree r of infinitely many a greater than one coprime to r whose congruence speed never stabilizes as a genuinely conjectural part."
+        },
+        "dependencies": "Frozen README.md, Target.lean and revision-3 context and content. The supplied journal text gives the original scope and terminology. The supplied arXiv 2611.10018v1 text of 4 November 2026 gives the exact definitions in Section 2, modular stabilization in Lemma 3.1, LTE increments in Lemma 3.2, eventual floor differences and the nonintegral slope criterion in Theorem 3.3, and the complete proof in Theorem 4.1. The source-level Lean correspondence uses the usual Mathlib meanings of hyperoperation, Nat.ModEq, Squarefree, Nat.Coprime and Set.Infinite. Actual elaboration and kernel checking belong to the server-side process.",
+        "domains": "Radices and bases are natural numbers strictly greater than one, corresponding to the source's integers in that range. The heights for the towers are nonnegative, speeds are defined at positive heights, and the eventual starting height is positive. Moduli are positive powers of the radix, with exponent zero giving modulus one. Natural-number gcd and squarefreeness coincide with their positive-integer counterparts. Infinitude is ordinary set infinitude.",
+        "evidence": {
+          "audit_sha256": "6d44f749027f90df02e4c9faf93b03c94d724f1f27a122a98835f08638a2b7ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c0291df3405885abbd1ea6a48c7ce942ca76227491bb5ae6e380081c182d742"
+        },
+        "nonvacuity": "For every admitted r and a the tower difference is positive, the maximum congruence exponent exists, and divisibility of the consecutive differences makes the speed a defined nonnegative integer. There are infinitely many coprime integers for every radix, and the later proof produces infinitely many qualifying prime bases for each non-squarefree radix. Thus the predicate does not depend on an undefined maximum or an impossible domain premise.",
+        "preparer": "site-publication-31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
+        "reviewer": "site-review-fsNGNw2651o5iZhfqy2O-RDrxhBwStNzVWPjqFWwYX4",
+        "source_sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
+        "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40"
+      },
+      "source": {
+        "authors": [
+          "Marco Ripà",
+          "Gabriele Di Pietro"
+        ],
+        "locator": "Appendix B, Conjecture 3.1, the assertion about infinitely many coprime bases for each non-squarefree radix. Printed pages 493–494, PDF pages 17–18.",
+        "path": "README.md",
+        "prior_credit": "Marco Ripà and Gabriele Di Pietro posed the coprime-infinitude assertion in Conjecture 3.1. Marco Ripà proved it in Theorem 4.1 of his subsequent preprint by finding infinitely many prime bases in a reduced arithmetic progression for each non-squarefree radix.\nMarco Ripà 与 Gabriele Di Pietro 在猜想 3.1 中提出了互素底数的无穷性断言。Marco Ripà 在后续预印本的定理 4.1 中证明了这一断言。他对每个非平方自由进制构造了一个含无穷多个素数底数的既约等差数列。",
+        "revision": "31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
+        "sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee"
+      },
+      "state": "ready",
+      "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40"
     }
   }
 }
