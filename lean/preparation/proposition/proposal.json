@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every non-squarefree integer radix $r>1$",
+      "id": "radix-domain",
+      "lean_fragment": "  ∀ r : ℕ, 1 < r → ¬ Squarefree r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A radix is squarefree if no square of a prime divides it.",
+      "id": "squarefree-definition",
+      "lean_fragment": "¬ Squarefree r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integer tetration bases $a>1$",
+      "id": "base-domain",
+      "lean_fragment": "{a : ℕ | 1 < a ∧ Nat.Coprime r a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(r,a)=1$",
+      "id": "coprimality",
+      "lean_fragment": "Nat.Coprime r a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $T_0(a)=1$ and $T_{b+1}(a)=a^{T_b(a)}$ for the tower of base $a$ at nonnegative integer heights.",
+      "id": "tower-recursion",
+      "lean_fragment": "def TetrationSpeedAt (r a b v : ℕ) : Prop :=\n  1 ≤ b ∧ ∃ n : ℕ,\n    Nat.ModEq (r ^ n) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    ¬ Nat.ModEq (r ^ (n + 1)) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    Nat.ModEq (r ^ (n + v)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1)) ∧\n    ¬ Nat.ModEq (r ^ (n + v + 1)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_b^{(r)}(a)$ be the greatest integer $k\\geq 0$ for which $T_b(a)\\equiv T_{b+1}(a)\\pmod{r^k}$.",
+      "id": "maximum-stable-digits",
+      "lean_fragment": "def TetrationSpeedAt (r a b v : ℕ) : Prop :=\n  1 ≤ b ∧ ∃ n : ℕ,\n    Nat.ModEq (r ^ n) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    ¬ Nat.ModEq (r ^ (n + 1)) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    Nat.ModEq (r ^ (n + v)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1)) ∧\n    ¬ Nat.ModEq (r ^ (n + v + 1)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a positive integer height $b$, the congruence speed is $v_b^{(r)}(a)=s_b^{(r)}(a)-s_{b-1}^{(r)}(a)$.",
+      "id": "congruence-speed",
+      "lean_fragment": "def TetrationSpeedAt (r a b v : ℕ) : Prop :=\n  1 ≤ b ∧ ∃ n : ℕ,\n    Nat.ModEq (r ^ n) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    ¬ Nat.ModEq (r ^ (n + 1)) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    Nat.ModEq (r ^ (n + v)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1)) ∧\n    ¬ Nat.ModEq (r ^ (n + v + 1)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This speed is eventually constant if there are an integer $B\\geq 1$ and a nonnegative integer $v$ such that $v_b^{(r)}(a)=v$ for every integer $b\\geq B$.",
+      "id": "eventual-constancy",
+      "lean_fragment": "def TetrationConstantSpeed (r a v : ℕ) : Prop :=\n  ∃ B : ℕ, 1 ≤ B ∧ ∀ b : ℕ, B ≤ b → TetrationSpeedAt r a b v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every non-squarefree integer radix $r>1$, there are infinitely many integer tetration bases $a>1$ with $\\gcd(r,a)=1$ whose radix-$r$ congruence speed is not eventually constant.",
+      "id": "coprime-infinitude",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 < r → ¬ Squarefree r →\n    Set.Infinite {a : ℕ | 1 < a ∧ Nat.Coprime r a ∧\n      ¬ ∃ v : ℕ, TetrationConstantSpeed r a v}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses tetration by the rank-four hyperoperation and characterizes each number of shared digits by two adjacent congruence tests. It states the full original infinitude claim for coprime integer bases and supplies a precise proposition for formal verification of the known written result.",
+      "credit": "Marco Ripà and Gabriele Di Pietro posed the coprime-infinitude assertion in Appendix B, Conjecture 3.1 of A compact notation for peculiar properties characterizing integer tetration, published in 2026. Marco Ripà proved the assertion in Theorem 4.1 of his preprint Nonconstant Congruence Speeds of Integer Tetration in Non-Squarefree Radices, dated 4 November 2026, using the prime-factor valuation criterion and Dirichlet's theorem on primes in arithmetic progressions. Section 2 of the preprint credits Alper Ferudun with the preceding valuation criterion.",
+      "motivation": "The number of rightmost digits shared by successive tetration towers grows with height. A repeated prime factor in the radix can make the number of newly stabilized digits keep varying even when the base and radix are coprime. The question asks whether every non-squarefree radix has infinitely many such bases.",
+      "statement": "For every non-squarefree integer radix $r>1$, there are infinitely many integer tetration bases $a>1$ with $\\gcd(r,a)=1$ whose radix-$r$ congruence speed is not eventually constant.",
+      "title": "Infinitely many coprime bases with nonstabilizing tetration congruence speed in every non-squarefree radix"
+    },
+    "zh": {
+      "contribution": "Lean 目标用第四阶超运算表示整数迭幂，以相邻指数的两次同余检验刻画每个稳定数字数量，表达了原问对互素整数底数的完整无穷性断言，为已有书面结果提供精确的形式验证目标。",
+      "credit": "Marco Ripà 与 Gabriele Di Pietro 在二〇二六年发表的《刻画整数迭幂特殊性质的简洁记号》附录 B 猜想 3.1 中提出了互素底数的无穷性断言。Marco Ripà 在二〇二六年十一月四日的预印本《非平方自由进制中整数迭幂的非恒定同余速度》定理 4.1 中利用素因子赋值判据及狄利克雷算术级数素数定理证明了该断言。预印本第 2 节将此前的赋值判据归功于 Alper Ferudun。",
+      "motivation": "相邻高度的幂塔共有的末位数字数量随高度增长。进制含有重复素因子时，即使底数与进制互素，每次新稳定的数字数量也可能持续变化。原问题询问每个非平方自由进制是否都有无穷多个这样的底数。",
+      "statement": "对每个大于一的非平方自由整数进制 $r$，都有无穷多个整数迭幂底数 $a>1$ 满足 $\\gcd(r,a)=1$，且在进制 $r$ 下的同余速度不最终恒定。",
+      "title": "每个非平方自由进制中同余速度不最终恒定的互素迭幂底数有无穷多个"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-145154-203E-InfinitelyManyNonstabilizingBasesInNonsquarefreeRadices",
+  "review_scope": {
+    "boundary_cases": "Radices zero, one and squarefree radices are excluded. Bases zero and one are excluded, so consecutive towers are distinct. The first positive height references tower height zero and the maximum exponent may be zero. A speed may be zero. For r equal to four the later proof uses the progression seven modulo sixteen, whose two-adic slope is three halves. Its speed takes the values one and two periodically at sufficiently large heights. This is the special exponent-two case, while the proof's other cases cover repeated odd primes and exponents of two of at least three.",
+    "correspondence": {
+      "conclusion": "For each such radix, infinitely many distinct coprime bases have no eventually fixed congruence speed, meaning no fixed natural value occurs at every height from some positive starting height onward.",
+      "correspondence": "For a greater than one the powers in successive towers are strictly increasing, so the positive difference of adjacent towers admits a finite greatest radix-power divisor exponent. Congruence at exponent n and failure at n plus one exactly characterize that maximum. Each consecutive difference divides the next by the recurrence D_j = T_j times (a raised to D_(j-1) minus one), with the base case D_0 = a minus one dividing D_1. Thus the stable-digit counts are nondecreasing and their difference is natural. The first two Lean tests specify the preceding count n, the last two specify the next count n plus v. Conversely the preceding count and the actual difference supply the Lean witnesses. The existential starting height and universal later heights are equivalent to the source's constant tail condition. Negating the existence of the fixed value and requiring the entire set to be infinite yields the source assertion in both directions.",
+      "definitions": "Definition 3.2 characterizes squarefree radices. Definition 2.1 gives exact adjacent congruence exponents and their nonnegative increment. Definition 2.2 and Appendix B give the constant tail convention. The later preprint, Section 2, equations (2.1) and (2.2), explicitly defines the greatest exponent of agreement and its difference from the preceding exponent. These match the manuscript. The Lean rank-four hyperoperation has height-zero value one and the successive exponentiation recurrence.",
+      "hypotheses": "The radix is an arbitrary integer greater than one with a repeated prime factor. Each counted base is an integer greater than one and has gcd one with the radix. The natural-number domain gives exactly those positive integers. Speed is evaluated solely at positive integer heights.",
+      "reviewer": "site-review-fsNGNw2651o5iZhfqy2O-RDrxhBwStNzVWPjqFWwYX4",
+      "scope": "The frozen proposition is the independently stated non-squarefree coprime-infinitude clause. The original explicitly identifies a second conjectural part concerning a multiplicative inequality in composite squarefree radices. Marco Ripà's later Theorem 4.1 establishes the registered clause for all non-squarefree radices by producing infinitely many prime bases not dividing r. Every such prime is greater than one and coprime to r, so its infinite set is contained in the set in the frozen target.",
+      "source_statement": "Marco Ripà and Gabriele Di Pietro, A compact notation for peculiar properties characterizing integer tetration, Notes on Number Theory and Discrete Mathematics 32(3), 2026, pp. 477–496, DOI 10.7546/nntdm.2026.32.3.477-496. Appendix B, Conjecture 3.1, printed pp. 493–494 (PDF pp. 17–18). Page 494 explicitly names the existence for every non-squarefree r of infinitely many a greater than one coprime to r whose congruence speed never stabilizes as a genuinely conjectural part."
+    },
+    "dependencies": "Frozen README.md, Target.lean and revision-3 context and content. The supplied journal text gives the original scope and terminology. The supplied arXiv 2611.10018v1 text of 4 November 2026 gives the exact definitions in Section 2, modular stabilization in Lemma 3.1, LTE increments in Lemma 3.2, eventual floor differences and the nonintegral slope criterion in Theorem 3.3, and the complete proof in Theorem 4.1. The source-level Lean correspondence uses the usual Mathlib meanings of hyperoperation, Nat.ModEq, Squarefree, Nat.Coprime and Set.Infinite. Actual elaboration and kernel checking belong to the server-side process.",
+    "domains": "Radices and bases are natural numbers strictly greater than one, corresponding to the source's integers in that range. The heights for the towers are nonnegative, speeds are defined at positive heights, and the eventual starting height is positive. Moduli are positive powers of the radix, with exponent zero giving modulus one. Natural-number gcd and squarefreeness coincide with their positive-integer counterparts. Infinitude is ordinary set infinitude.",
+    "nonvacuity": "For every admitted r and a the tower difference is positive, the maximum congruence exponent exists, and divisibility of the consecutive differences makes the speed a defined nonnegative integer. There are infinitely many coprime integers for every radix, and the later proof produces infinitely many qualifying prime bases for each non-squarefree radix. Thus the predicate does not depend on an undefined maximum or an impossible domain premise.",
+    "preparer": "site-publication-31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
+    "reviewer": "site-review-fsNGNw2651o5iZhfqy2O-RDrxhBwStNzVWPjqFWwYX4",
+    "source_sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
+    "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marco Ripà",
+      "Gabriele Di Pietro"
+    ],
+    "locator": "Appendix B, Conjecture 3.1, the assertion about infinitely many coprime bases for each non-squarefree radix. Printed pages 493–494, PDF pages 17–18.",
+    "path": "README.md",
+    "prior_credit": "Marco Ripà and Gabriele Di Pietro posed the coprime-infinitude assertion in Conjecture 3.1. Marco Ripà proved it in Theorem 4.1 of his subsequent preprint by finding infinitely many prime bases in a reduced arithmetic progression for each non-squarefree radix.\nMarco Ripà 与 Gabriele Di Pietro 在猜想 3.1 中提出了互素底数的无穷性断言。Marco Ripà 在后续预印本的定理 4.1 中证明了这一断言。他对每个非平方自由进制构造了一个含无穷多个素数底数的既约等差数列。",
+    "revision": "31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
+    "sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee"
+  },
+  "source_digest": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
+  "sources": {
+    "README.md": {
+      "sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The radix-r congruence speed at positive height b equals v. -/\ndef TetrationSpeedAt (r a b v : ℕ) : Prop :=\n  1 ≤ b ∧ ∃ n : ℕ,\n    Nat.ModEq (r ^ n) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    ¬ Nat.ModEq (r ^ (n + 1)) (hyperoperation 4 a (b - 1)) (hyperoperation 4 a b) ∧\n    Nat.ModEq (r ^ (n + v)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1)) ∧\n    ¬ Nat.ModEq (r ^ (n + v + 1)) (hyperoperation 4 a b) (hyperoperation 4 a (b + 1))\n\n/-- The source's eventual fixed value, without choosing an undefined minimum height. -/\ndef TetrationConstantSpeed (r a v : ℕ) : Prop :=\n  ∃ B : ℕ, 1 ≤ B ∧ ∀ b : ℕ, B ≤ b → TetrationSpeedAt r a b v\n\n/-- Conjecture 3.1, coprime-infinitude assertion for non-squarefree radices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 < r → ¬ Squarefree r →\n    Set.Infinite {a : ℕ | 1 < a ∧ Nat.Coprime r a ∧\n      ¬ ∃ v : ℕ, TetrationConstantSpeed r a v}\n",
+    "state": "preparing",
+    "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40"
+  },
+  "target_id": "proposition"
+}
