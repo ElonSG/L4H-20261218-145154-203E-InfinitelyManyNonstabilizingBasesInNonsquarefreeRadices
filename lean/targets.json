@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40",
       "source": {
-        "revision": "0a7aca64c46da2cf3355f03ffdecd5c54ffa615b",
+        "revision": "31ddaa48fe83c860296433e82e1fd8cccc43f3a1",
         "path": "README.md",
-        "sha256": "38034a62a287dc80fb916355d5e18d54e6c999649375876cf9b399b8499fa007",
+        "sha256": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
         "authors": [
           "Marco Ripà",
           "Gabriele Di Pietro"
