@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero, one and all squarefree radices are excluded. The first admitted radix is four.",
+      "clause": "radix-domain",
+      "conclusion": "For each such radix the corresponding set of nonstabilizing coprime bases is infinite.",
+      "definitions": "The positive integers greater than one identify with the natural numbers greater than one. Non-squarefreeness is the negation of Squarefree r.",
+      "dependencies": "Paper Appendix B, Definition 3.2 and Conjecture 3.1, printed pages 492–494. Follow-up Theorem 4.1, page 5.",
+      "hypotheses": "Both r greater than one and non-squarefreeness are required.",
+      "nonvacuity": "Four, eight and nine all satisfy the radix conditions.",
+      "quantifiers": "Every natural number r is quantified universally before the base set is formed.",
+      "scope_and_credit": "Ripà and Di Pietro explicitly state this universal radix domain. Ripà retains the whole domain in the later theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four and nine satisfy the negation. Two, six and ten are squarefree. One is excluded by the separate bound.",
+      "clause": "squarefree-definition",
+      "conclusion": "Its negation holds precisely when at least one prime occurs with exponent at least two.",
+      "definitions": "For natural numbers greater than one, Squarefree is equivalent to the absence of a prime square divisor, by unique prime factorization.",
+      "dependencies": "Paper Definition 3.2, page 492, and ordinary Mathlib Squarefree on natural numbers.",
+      "hypotheses": "The parent target supplies r greater than one.",
+      "nonvacuity": "The prime factor two occurs twice in four.",
+      "quantifiers": "For each radix greater than one, the prime divisors are unrestricted.",
+      "scope_and_credit": "The English and Chinese definitions reproduce the squarefree numeral systems of Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded, so successive towers are strictly increasing. Composite bases and prime bases are both eligible.",
+      "clause": "base-domain",
+      "conclusion": "Every member has the base domain of the original assertion.",
+      "definitions": "An integer base greater than one has an identical natural-number representative.",
+      "dependencies": "Paper Conjecture 3.1, pages 493–494, and Follow-up Section 2, page 2.",
+      "hypotheses": "The base is strictly greater than one and is subject to the separate coprimality and nonconstancy conditions.",
+      "nonvacuity": "For any r greater than one, r plus one is a base greater than one and coprime to r. Theorem 4.1 supplies infinitely many members satisfying nonconstancy for every admitted r.",
+      "quantifiers": "For a fixed admissible radix, the set ranges over all natural bases satisfying its membership predicate.",
+      "scope_and_credit": "Both language versions keep the full integer-base conclusion of Ripà and Di Pietro.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r equal to twelve, five is coprime while six is excluded even though twelve does not divide six. The test is stronger than failure of divisibility by the radix or its radical.",
+      "clause": "coprimality",
+      "conclusion": "The base shares no prime divisor with the radix.",
+      "definitions": "Nat.Coprime r a means their natural-number greatest common divisor is one, which is the same gcd for the positive integers.",
+      "dependencies": "Paper Conjecture 3.1, printed page 493, and Follow-up Theorem 4.1, page 5.",
+      "hypotheses": "The bounds on r and a are supplied by the surrounding proposition.",
+      "nonvacuity": "For every permissible r, each base of the form one plus a positive multiple of r is coprime. The later theorem provides coprime nonstabilizing bases.",
+      "quantifiers": "Every base counted by the infinite set must satisfy this condition with the given radix.",
+      "scope_and_credit": "The gcd restriction is precisely the genuinely conjectural clause. Remark 4 establishes an infinitude statement for bases divisible by the radical, which cannot establish this coprime assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At b equal to one the three heights are zero, one and two, giving one, a, and a to the power a. No negative-height convention is needed.",
+      "clause": "tower-recursion",
+      "conclusion": "The three hyperoperation expressions refer to the towers at heights b minus one, b, and b plus one with the same base a.",
+      "definitions": "Mathlib hyperoperation with rank four is tetration. Its zero-height value is one and the successor-height value is the base raised to the previous tower. Induction on height gives the manuscript tower recurrence.",
+      "dependencies": "Paper Section 1, page 478. Follow-up Section 2, page 2. Standard Mathlib hyperoperation rank-four semantics, reviewed at source level.",
+      "hypotheses": "The target requires a greater than one. TetrationSpeedAt requires b at least one, so b minus one in natural arithmetic is the actual predecessor.",
+      "nonvacuity": "For base two the first three towers are one, two and four, and each is strictly greater than its predecessor.",
+      "quantifiers": "The tower is used at three consecutive heights for each positive natural height b.",
+      "scope_and_credit": "Both papers and both languages use the same positive-integer tetration convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nondivisible difference has stable-digit count zero. The two tests at exponents zero and one characterize it. Exact tower equality would destroy the finite maximum, but strict tower growth rules that out on the target domain.",
+      "clause": "maximum-stable-digits",
+      "conclusion": "The first two congruence tests give n equal to the stable-digit count at height b minus one. The last two give n plus v equal to the count at height b.",
+      "definitions": "Nat.ModEq with modulus r to a given power is equality of residues modulo that power. For r greater than one, congruence at exponent m and failure at m plus one characterize the greatest exponent m, since every higher power is divisible by r to the power m plus one.",
+      "dependencies": "Paper Definition 2.1, page 479, generalized to radix r in Appendix B. Follow-up equation (2.1), page 2. Mathlib Nat.ModEq.",
+      "hypotheses": "The radix is greater than one and the base is greater than one. Thus consecutive towers differ by a positive finite integer. The exponent-zero condition is automatic modulo one.",
+      "nonvacuity": "At r equal to four and a equal to seven, the difference from height zero to one is six, giving count zero. Finite counts exist at every height for every eligible pair.",
+      "quantifiers": "For each positive height, the witness n describes the preceding adjacent pair, and n plus v describes the following adjacent pair.",
+      "scope_and_credit": "The maximum formulation in both languages is equivalent to the exact adjacent congruences in the source and Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive height uses the height-zero count. A zero speed is permitted when the two counts are equal. No subtraction underflow can change a speed on this domain.",
+      "clause": "congruence-speed",
+      "conclusion": "TetrationSpeedAt holds exactly when v is the stated nonnegative difference. Existence follows by choosing n as the preceding count and v as the difference, and uniqueness follows from the two maximum characterizations.",
+      "definitions": "Let D_j be the positive difference T_(j+1) minus T_j. D_0 equals a minus one and divides D_1, which equals a times (a to the power D_0 minus one). For j at least one, D_j equals T_j times (a to the power D_(j-1) minus one). If D_(j-1) divides D_j, then the corresponding factors a to these two powers minus one divide in the same direction, and T_j divides T_(j+1). Induction yields D_j dividing D_(j+1) for all j. Stable-digit counts are consequently nondecreasing. Their difference is a natural number. The maximum tests make the later count equal to n plus v and the earlier count equal to n.",
+      "dependencies": "Paper Definition 2.1, page 479. Follow-up equations (2.1) and (2.2), page 2. Elementary divisibility of powers and of differences of powers.",
+      "hypotheses": "The radix and base are greater than one and b is positive. No extra coprimality assumption is needed for this divisibility argument.",
+      "nonvacuity": "The divisibility and finite-maximum arguments give an actual speed at every positive height of every eligible base and radix. The target cannot acquire spurious members from undefined speeds.",
+      "quantifiers": "Each positive height b has one speed value v in the natural numbers. The predicate characterizes this value for every candidate v.",
+      "scope_and_credit": "This is Ripà and Di Pietro's radix-generalized congruence speed and the same floor-increment quantity used by Ripà.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B equal to one is allowed. A constant zero tail is also allowed. Arbitrarily long initial transients or intermittent repetitions do not imply eventual constancy.",
+      "clause": "eventual-constancy",
+      "conclusion": "There is eventual constancy exactly when there exists a natural v satisfying the predicate. Its negation means every proposed constant tail eventually has a height with a different value.",
+      "definitions": "TetrationConstantSpeed expresses the existence of a constant tail with that single value. Since the positive heights are well ordered, a nonempty set of starting heights has a least one, in agreement with the original convention for the first constant height.",
+      "dependencies": "Paper Definition 2.2, page 479, and Appendix B, page 493. Follow-up Section 2 and Theorem 3.3, pages 2–3.",
+      "hypotheses": "All heights are in the established speed domain because B is at least one. The outer base and radix bounds ensure the speeds exist and are unique.",
+      "nonvacuity": "The later theorem establishes nonintegral rational slopes, which yield genuinely differing speeds arbitrarily far along the sequence. Its characterization also permits constant tails for integral slopes.",
+      "quantifiers": "For a fixed radix, base and candidate v, there exists a positive B such that every natural height b at least B has speed v. The full target negates the existence of any such v.",
+      "scope_and_credit": "The negated existence of a fixed tail is the exact condition never stabilizes to a fixed value in Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single example or finitely many bases cannot establish infinitude. No primality requirement or upper bound on bases narrows the frozen set. Squarefree radices are outside this clause.",
+      "clause": "coprime-infinitude",
+      "conclusion": "The entire independent coprime-infinitude assertion is stated. Proving the proposition establishes the assertion for every radix. Proving its negation gives an admissible radix for which only finitely many coprime bases have no constant speed tail.",
+      "definitions": "Set.Infinite expresses infinitude of the whole set, whose membership is the conjunction of the base bound, coprimality and the negated existential constant speed.",
+      "dependencies": "Paper Conjecture 3.1, pages 493–494. Follow-up Sections 2–3 and Theorem 4.1, page 5, using LTE and Dirichlet's theorem. The containment of the infinite set of primes in the full integer-base set transfers infinitude.",
+      "hypotheses": "The radix is greater than one and has a repeated prime factor. The base is greater than one and coprime to the radix for every counted element.",
+      "nonvacuity": "The three cases in Theorem 4.1 cover all possible repeated prime factors. For example, r equal to four yields the reduced progression seven plus sixteen times k, with slope three halves. Dirichlet's theorem gives infinitely many distinct prime terms. Thus even the smallest admitted radix has an infinite qualifying subset.",
+      "quantifiers": "For each admitted radix r the set of all admitted bases a with no constant speed tail is infinite. Distinct natural-number bases are distinct positive integers.",
+      "scope_and_credit": "The original assertion belongs to Marco Ripà and Gabriele Di Pietro. The later written proof of this complete clause is due to Marco Ripà. The separate composite-squarefree multiplicative inequality in the original conjecture is outside the registered clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c0291df3405885abbd1ea6a48c7ce942ca76227491bb5ae6e380081c182d742",
+  "repository": "lean4human/L4H-20261218-145154-203E-InfinitelyManyNonstabilizingBasesInNonsquarefreeRadices",
+  "reviewer_operation": "site-review-fsNGNw2651o5iZhfqy2O-RDrxhBwStNzVWPjqFWwYX4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The supplied frozen README.md hashes to ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee and Target.lean to c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40. context.json identifies revision 3, sourceRevision 31ddaa48fe83c860296433e82e1fd8cccc43f3a1, the same targetDigest, and awaiting_review. content.json identifies 203E at the same revision. Its bilingual titles, statements, assumptions, sources, author list, locator, prior credit and Lean bytes match the frozen files exactly. The paper text (SHA-256 e6aebfdd1ac99daebfa001019b6596cd40e306e4d38469813d4b7ed6e220bab0) gives the authors, journal, year, pages and DOI on page 477 and the originally open coprime-infinitude clause on pages 493–494. Page 494 explicitly distinguishes two genuinely conjectural parts, one of which is the complete assertion registered here. The follow-up text (SHA-256 9bf46c9acb916a0fa3a0ee66cdb34509c9046126e7fcc7997156adac562145e2) gives Marco Ripà, arXiv 2611.10018v1 and 4 November 2026 on page 1. Its Section 2 uses the same tower recurrence and defines the same stable-digit counts and speeds. Lemma 3.1 establishes modular stabilization, Lemma 3.2 gives exact eventual p-adic increments by LTE, and Theorem 3.3 gives stable-digit counts eventually equal to a floor of a linear function of height. The speed is eventually constant exactly when the rational slope is integral. On page 5 Theorem 4.1 covers every non-squarefree radix: if an odd prime p has exponent e at least two, the reduced progression starting at 1 + r / p^(e - 1) with step r has slope one divided by e. Otherwise if the exponent e of two is at least three, the progression starting at 1 + r / 2^(e - 2) with step r has slope two divided by e. In the remaining case r is four times an odd squarefree integer, and the progression starting at 3r^2 / 8 + 1 with step r^2 has slope three halves. In the first two cases the other prime-factor ratios are at least one. In the last case the starting term and every successive term are seven modulo sixteen and one modulo the square of the odd part, giving the two-adic ratio three halves and the other ratios at least two. All progressions are reduced because their terms are one modulo every odd prime dividing r other than the selected repeated prime, and are also one modulo that selected prime when it is odd, and are odd when two divides r. Each slope is nonintegral. Dirichlet's theorem supplies infinitely many primes in each progression. Every such prime l is greater than one and, since it does not divide r, gcd(r,l) equals one. Inserting this same base in the natural-number set and using the established correspondence of the speeds embeds an infinite subset in the frozen set for each r. The preprint explicitly says Theorem 4.1 establishes the coprime-infinitude assertion and does not address the separate multiplicative inequality. The stored references have roles original-conjecture and written-proof, with the original proposers and sourceYear 2026 in the original reference, the journal DOI and exact printed and PDF pages, and the later preprint version, date, section, theorem and page in the proof reference. The translated citation and locator fields preserve these facts. The registration retains open-question and conjecture for the originally open clause, with the later complete solution credited in priorCredit and the written-proof reference. Subject number theory and source research paper are appropriate. All 16 English and 16 Chinese inline formula occurrences in statement and assumptions were inspected in their decoded form against the frozen manuscript, the paper definitions and Lean. The delimiters, commands, braces, indices, exponents, relation signs, bounds and mathematical meanings agree, and the commands are standard KaTeX syntax. The restricted input set does not contain the site's renderer or a rendering receipt, so this is a static formula review. The actual site rendering and Lean elaboration or proof receipt are outside this local source review.",
+  "source_digest": "ee5c0bbd3dd77a714e744533aa7fcdbada2bd56a2bb0a36ff44a3c88aafd66ee",
+  "target_id": "proposition"
+}
