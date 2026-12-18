@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-145154-203E-InfinitelyManyNonstabilizingBasesInNonsquarefreeRadices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c3eaf5b9ab15d6f859e654d8cb823b4d1133d4408504ee6d2ed713ebd7568e40",
+      "source": {
+        "revision": "0a7aca64c46da2cf3355f03ffdecd5c54ffa615b",
+        "path": "README.md",
+        "sha256": "38034a62a287dc80fb916355d5e18d54e6c999649375876cf9b399b8499fa007",
+        "authors": [
+          "Marco Ripà",
+          "Gabriele Di Pietro"
+        ],
+        "locator": "Appendix B, Conjecture 3.1, the assertion about infinitely many coprime bases for each non-squarefree radix. Printed pages 493–494, PDF pages 17–18.",
+        "prior_credit": "Marco Ripà and Gabriele Di Pietro posed the coprime-infinitude assertion in Conjecture 3.1. Marco Ripà proved it in Theorem 4.1 of his subsequent preprint by finding infinitely many prime bases in a reduced arithmetic progression for each non-squarefree radix.\nMarco Ripà 与 Gabriele Di Pietro 在猜想 3.1 中提出了互素底数的无穷性断言。Marco Ripà 在后续预印本的定理 4.1 中证明了这一断言。他对每个非平方自由进制构造了一个含无穷多个素数底数的既约等差数列。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every non-squarefree integer radix $r>1$, there are infinitely many integer tetration bases $a>1$ with $\\gcd(r,a)=1$ whose radix-$r$ congruence speed is not eventually constant.",
+          "title": "Infinitely many coprime bases with nonstabilizing tetration congruence speed in every non-squarefree radix",
+          "value": "The formal statement captures how a repeated prime factor of the radix can prevent the rate of digit stabilization from settling, even for bases coprime to the radix."
+        },
+        "zh": {
+          "statement": "对每个大于一的非平方自由整数进制 $r$，都有无穷多个整数迭幂底数 $a>1$ 满足 $\\gcd(r,a)=1$，且在进制 $r$ 下的同余速度不最终恒定。",
+          "title": "每个非平方自由进制中同余速度不最终恒定的互素迭幂底数有无穷多个",
+          "value": "形式化精确刻画了进制含有重复素因子时，幂塔末位数字的稳定速率可能始终变化，即使底数与进制互素也是如此。"
+        }
+      }
+    }
+  }
 }
